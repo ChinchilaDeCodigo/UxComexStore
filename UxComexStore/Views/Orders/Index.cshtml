@@ -1,0 +1,133 @@
+﻿@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @ViewBag.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@model IEnumerable<UxComexStore.Models.Order>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Orders";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <a class="btn btn-primary mb-3" href="/Orders/Create">New Order</a>
+
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="search" class="form-control" placeholder="Search by client name" value="@ViewData["CurrentFilter"]" />
+            <button type="submit" class="btn btn-outline-secondary">Search</button>
+            <button type="submit" class="btn btn-outline-secondary" id="reset-search">Reset</button>
+        </div>
+        <div>
+            <label for="orderStatus">Filter by order status:</label>
+            <select id="status" name="orderStatus" onchange="this.form.submit()">
+                <option value="">--All--</option>
+                @foreach (var status in ViewBag.StatusList as List<OrderStatus>)
+                {
+                    <option value="@status" selected="@(ViewBag.SelectedStatus != null && status.Equals(ViewBag.SelectedStatus) ? "selected" : null)">
+                        @status
+                    </option>
+                }
+            </select>
+        </div>
+    </form>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Client</th>
+                <th>Order Date</th>
+                <th>Total Value</th>
+                <th>Status</th>
+                <th>Change Status</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>@o.Id</td>
+                    <td>@o.Client?.Name</td>
+                    <td>@o.OrderDate</td>
+                    <td>@o.TotalValue</td>
+                    <td><span class="badge bg-info">@o.Status</span></td>
+                    <td>
+                        <form asp-action="UpdateStatus" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@o.Id"/>
+                            <select name="status" onchange="this.form.submit()" class="form-select form-select-sm d-inline w-auto">
+                                <option selected>@o.Status</option>
+                                <option>@UxComexStore.Models.OrderStatus.New</option>
+                                <option>@UxComexStore.Models.OrderStatus.Processing</option>
+                                <option>@UxComexStore.Models.OrderStatus.Finished</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-primary btn-view-items" data-id="@o.Id">
+                            <i class="bi bi-eye"></i> See More
+                        </button>
+                    </td>
+                </tr>
+                <tr class="order-details" id="order-details-@o.Id" style="display:none;">
+                    <td colspan="6">
+                        <div class="spinner-border text-secondary" role="status" style="display:none;"></div>
+                        <div class="order-items-container"></div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+@section Scripts{
+    <script>
+
+        $(document).ready(function(){
+            $("#reset-search").click(function(){
+                $(".form-control").val('');
+                $("#status").val('');
+            });
+        });
+
+        $(document).on("click", ".btn-view-items", function(){
+            const btn = $(this);
+            const orderId = btn.data("id");
+            const row = $("#order-details-" + orderId);
+            const spinner = row.find(".spinner-border");
+            const container = row.find(".order-items-container");
+
+            // Close if already open
+            if(row.is(":visible")){
+                row.hide(); 
+                return;
+            }
+
+            row.show();
+            spinner.show();
+            container.empty();
+
+            $.get(`/Orders/Details/${orderId}`, function (html){
+                spinner.hide();
+                container.html(html);
+            }).fail(() => {
+                spinner.hide();
+                container.html("<p class='text-danger'>Error when loading order items.</p>");
+            });
+        });
+    </script>
+}

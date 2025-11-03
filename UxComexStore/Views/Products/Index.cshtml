@@ -1,0 +1,72 @@
+﻿@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @ViewBag.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@model IEnumerable<UxComexStore.Models.Product>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Products";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <a class="btn btn-primary mb-3" href="/Products/Create">New Product</a>
+
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="search" class="form-control" placeholder="Search by name" value="@ViewData["CurrentFilter"]" />
+            <button type="submit" class="btn btn-outline-secondary">Search</button>
+            <button type="submit" class="btn btn-outline-secondary" id="reset-search">Reset</button>
+        </div>
+    </form>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.Id</td>
+                    <td>@c.Name</td>
+                    <td>@c.Description</td>
+                    <td>@c.Price</td>
+                    <td>@c.Stock</td>
+                    <td>
+                        <a href="/Products/Edit/@c.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="/Products/Delete/@c.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            $("#reset-search").click(function(){
+                $(".form-control").val('');
+            });
+        });
+    </script>
+}

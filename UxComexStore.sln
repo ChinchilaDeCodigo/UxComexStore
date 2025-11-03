@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UxComexStore", "UxComexStore\UxComexStore.csproj", "{0FC68DC0-54B8-4E44-AF6F-A4C5F1311605}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UxComexStore.Tests", "UxComexStore.Tests\UxComexStore.Tests.csproj", "{97548A04-2447-494D-8204-7EBA7636CE49}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0FC68DC0-54B8-4E44-AF6F-A4C5F1311605}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0FC68DC0-54B8-4E44-AF6F-A4C5F1311605}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0FC68DC0-54B8-4E44-AF6F-A4C5F1311605}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0FC68DC0-54B8-4E44-AF6F-A4C5F1311605}.Release|Any CPU.Build.0 = Release|Any CPU
+		{97548A04-2447-494D-8204-7EBA7636CE49}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{97548A04-2447-494D-8204-7EBA7636CE49}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{97548A04-2447-494D-8204-7EBA7636CE49}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{97548A04-2447-494D-8204-7EBA7636CE49}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ED9F91CB-E2AE-42D8-87FB-3213BCD51246}
+	EndGlobalSection
+EndGlobal
